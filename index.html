@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Title and Description -->
+  <title>Claude Clone - AI Assistant</title>
+  <meta name="description" content="An intelligent AI assistant clone of Claude, built with React and TypeScript. Chat, create artifacts, and get help with various tasks." />
+  <meta name="keywords" content="AI, assistant, Claude, chat, artificial intelligence, conversation, code generation" />
+  <meta name="author" content="Claude Clone Team" />
+  
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Claude Clone - AI Assistant" />
+  <meta property="og:description" content="An intelligent AI assistant for conversations, code generation, and creative tasks." />
+  <meta property="og:image" content="/og-image.png" />
+  <meta property="og:url" content="https://claude-clone.example.com" />
+  <meta property="og:site_name" content="Claude Clone" />
+  
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Claude Clone - AI Assistant" />
+  <meta name="twitter:description" content="An intelligent AI assistant for conversations, code generation, and creative tasks." />
+  <meta name="twitter:image" content="/twitter-image.png" />
+  
+  <!-- Icons and Manifest -->
+  <link rel="icon" type="image/svg+xml" href="/claude-icon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  
+  <!-- Theme Colors -->
+  <meta name="theme-color" content="#f97316" />
+  <meta name="msapplication-TileColor" content="#f97316" />
+  <meta name="msapplication-config" content="/browserconfig.xml" />
+  
+  <!-- Preconnect to External Domains -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+  <!-- Font Loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- Preload Critical Resources -->
+  <link rel="modulepreload" href="/src/main.tsx" />
+  <link rel="modulepreload" href="/src/App.tsx" />
+  
+  <!-- CSS Variables for Theme -->
+  <style>
+    :root {
+      /* Color Scheme */
+      color-scheme: light dark;
+      
+      /* Light Theme Colors */
+      --color-background: 255 255 255;
+      --color-foreground: 15 23 42;
+      --color-primary: 249 115 22;
+      --color-secondary: 100 116 139;
+      --color-accent: 16 185 129;
+      --color-muted: 248 250 252;
+      --color-border: 226 232 240;
+      
+      /* Font Families */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', monospace;
+      
+      /* Spacing */
+      --header-height: 4rem;
+      --sidebar-width: 16rem;
+      --sidebar-width-collapsed: 3rem;
+      
+      /* Animations */
+      --transition-fast: 150ms ease-in-out;
+      --transition-medium: 250ms ease-in-out;
+      --transition-slow: 350ms ease-in-out;
+      
+      /* Shadows */
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    }
+    
+    /* Dark Theme Colors */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-background: 15 23 42;
+        --color-foreground: 248 250 252;
+        --color-primary: 249 115 22;
+        --color-secondary: 100 116 139;
+        --color-accent: 16 185 129;
+        --color-muted: 30 41 59;
+        --color-border: 51 65 85;
+      }
+    }
+    
+    /* Force dark theme when class is applied */
+    .dark {
+      --color-background: 15 23 42;
+      --color-foreground: 248 250 252;
+      --color-primary: 249 115 22;
+      --color-secondary: 100 116 139;
+      --color-accent: 16 185 129;
+      --color-muted: 30 41 59;
+      --color-border: 51 65 85;
+    }
+    
+    /* Base Styles */
+    * {
+      box-sizing: border-box;
+    }
+    
+    html {
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: rgb(var(--color-background));
+      color: rgb(var(--color-foreground));
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    
+    /* Loading State */
+    #root {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Loading Spinner */
+    .loading-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgb(var(--color-background));
+      z-index: 9999;
+    }
+    
+    .loading-spinner {
+      width: 2rem;
+      height: 2rem;
+      border: 2px solid rgb(var(--color-border));
+      border-top: 2px solid rgb(var(--color-primary));
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Focus Visible Polyfill */
+    .js-focus-visible :focus:not(.focus-visible) {
+      outline: none;
+    }
+    
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: rgb(var(--color-border));
+      border-radius: 3px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgb(var(--color-secondary));
+    }
+    
+    /* Selection Styling */
+    ::selection {
+      background-color: rgb(var(--color-primary) / 0.2);
+      color: rgb(var(--color-foreground));
+    }
+    
+    /* Print Styles */
+    @media print {
+      * {
+        background: transparent !important;
+        color: black !important;
+        box-shadow: none !important;
+      }
+      
+      body {
+        font-size: 12pt;
+        line-height: 1.4;
+      }
+      
+      .no-print {
+        display: none !important;
+      }
+    }
+    
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    
+    /* High Contrast */
+    @media (prefers-contrast: high) {
+      :root {
+        --color-border: 0 0 0;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.2);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+      }
+    }
+    
+    /* Error Boundary Styles */
+    .error-boundary {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+      text-align: center;
+    }
+    
+    .error-boundary h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: rgb(239 68 68);
+    }
+    
+    .error-boundary p {
+      color: rgb(var(--color-secondary));
+      margin-bottom: 2rem;
+      max-width: 32rem;
+    }
+  </style>
+  
+  <!-- Analytics (placeholder) -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script> -->
+  <!-- <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GA_MEASUREMENT_ID');
+  </script> -->
+  
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((registration) => {
+            console.log('SW registered: ', registration);
+          })
+          .catch((registrationError) => {
+            console.log('SW registration failed: ', registrationError);
+          });
+      });
+    }
+  </script>
+</head>
+
+<body>
+  <!-- App Root -->
+  <div id="root">
+    <!-- Loading State -->
+    <div class="loading-container">
+      <div class="loading-spinner"></div>
+    </div>
+  </div>
+  
+  <!-- Fallback for No JavaScript -->
+  <noscript>
+    <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: white; display: flex; align-items: center; justify-content: center; flex-direction: column; font-family: system-ui, sans-serif; text-align: center; padding: 2rem;">
+      <h1 style="color: #f97316; margin-bottom: 1rem;">JavaScript Required</h1>
+      <p style="color: #64748b; margin-bottom: 2rem;">Claude Clone requires JavaScript to function properly. Please enable JavaScript in your browser settings and reload the page.</p>
+      <button onclick="location.reload()" style="background: #f97316; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; cursor: pointer; font-size: 1rem;">Reload Page</button>
+    </div>
+  </noscript>
+  
+  <!-- Module Script -->
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
